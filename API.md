@@ -23,7 +23,7 @@ if (analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)) {
 ## AudioBuffer Properties
 ```c++
 std::cout << buffer.get_samplerate() << std::endl;
-std::cout << buffer.get_channel_count() << std::endl;
+std::cout << buffer.get_number_of_channels() << std::endl;
 std::cout << buffer.is_empty() << std::endl;
 std::cout << buffer.get_duration().get_seconds() << std::endl;
 ```
