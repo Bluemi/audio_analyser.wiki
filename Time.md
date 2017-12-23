@@ -27,11 +27,11 @@ A Time object contains a `samplerate` and the `number of frames`. To create a ne
 // create a Time instance with from_number_of_samples()
 size_t number_of_samples = 1124550;
 unsigned int samplerate = 44100;
-analyser::time::Time t = analyser::time::from_number_of_samples(number_of_samples, samplerate);
+analyser::Time t = analyser::Time::from_number_of_samples(number_of_samples, samplerate);
 
 // create a Time instance with from_seconds()
 double seconds = 25.5;
-analyser::time::Time t = analyser::time::from_seconds(seconds, samplerate);
+analyser::Time t = analyser::Time::from_seconds(seconds, samplerate);
 ```
 
 ### Time Properties
