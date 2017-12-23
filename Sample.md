@@ -117,3 +117,6 @@ if (buffer.get_sample_at(time, &sample)) {
     // ERROR: Time was probably longer than the duration of the buffer.
 }
 ```
+
+## Iterator
+
