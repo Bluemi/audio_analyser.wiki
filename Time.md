@@ -1,21 +1,9 @@
 # Time
 
-In the Audio-Analyser Library there are three different ways to represent time.
+You cannot convert a number of samples into seconds without knowledge about the samplerate.
+For example 2.5 seconds match with the following number of samples
 
-## 1. FrameTime
-
-FrameTime can be understood as a number of frames as size_t.
-
-## 2. SecondsTime
-
-SecondsTime can be understood as double representing seconds. So SecondsTime.getSeconds() == 2.5f would be two and a half second.
-
-## 3. Time
-
-You cannot convert a FrameTime into a SecondsTime without knowledge about the samplerate.
-For example if you had a SecondsTime with value = 2.5f (means two and a half second) you had a FrameTime of 
-
-number_of_frames = 2.5f * *samplerate*
+number_of_samples = 2.5 * *samplerate*
 
 ## Time - API
 
