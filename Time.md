@@ -9,7 +9,7 @@ number_of_samples = 2.5 * *samplerate*
 
 ### create a Time instance
 
-A Time object contains a `samplerate` and the `number of frames`. To create a new Time object you can use `from_number_of_samples()` or `from_seconds()`:
+A Time object contains a `samplerate` and the `number_of_samples`. To create a new Time object you can use `from_number_of_samples()` or `from_seconds()`:
 
 ```c++
 // create a Time instance with from_number_of_samples()
