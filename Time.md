@@ -17,10 +17,34 @@ For example if you had a SecondsTime with value = 2.5f (means two and a half sec
 
 number_of_frames = 2.5f * *samplerate*
 
-Therefor the struct Time contains a samplerate and the number of frames.
+## Time - API
+
+### create a Time instance
+
+A Time object contains a `samplerate` and the `number of frames`. To create a new Time object you can use `from_number_of_samples()` or `from_seconds()`:
 
 ```c++
-struct Time {
-    size_t frame_count;
-    unsigned int framerate;
-};
+// create a Time instance with from_number_of_samples()
+size_t number_of_samples = 1124550;
+unsigned int samplerate = 44100;
+analyser::time::Time t = analyser::time::from_number_of_samples(number_of_samples, samplerate);
+
+// create a Time instance with from_seconds()
+double seconds = 25.5;
+analyser::time::Time t = analyser::time::from_seconds(seconds, samplerate);
+```
+
+### Time Properties
+
+You can easily get the number of seconds and the number of samples and the samplerate from a time instance:
+
+```c++
+// get seconds
+double s = t.get_seconds();
+
+// get number of samples
+size_t number_of_samples = t.get_number_of_samples();
+
+// get samplerate
+unsigned int samplerate = t.get_samplerate();
+```
