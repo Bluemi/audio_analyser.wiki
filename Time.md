@@ -24,7 +24,7 @@ analyser::Time t = analyser::Time::from_seconds(seconds, samplerate);
 
 ### Time Properties
 
-You can easily get the number of seconds and the number of samples and the samplerate from a time instance:
+You can easily get the number of seconds, the number of samples or the samplerate from a time instance:
 
 ```c++
 // get seconds
