@@ -76,7 +76,25 @@ if (isnan(subsample)) {
 }
 ```
 
-### Example
+## Short Form
+
+```c++
+// Time where to get the sample
+analyser::Time time = buffer.seconds_to_time(42.0); 
+
+// the subsample
+float subsample;
+
+// or use buffer.get_channel_of_sample(sample_index, &subsample) instead of buffer.get_channel_of_sample_at(...)
+if (buffer.get_channel_of_sample_at(time, &subsample)) {
+    // subsample is valid here
+    std::cout << "subsample=" << subsample << std::endl;
+} else {
+    // ERROR: Something went wrong.
+}
+```
+
+## Example
 
 This code takes the sample positioned at 42 seconds from a buffer and takes from this sample the right Channel:
 
