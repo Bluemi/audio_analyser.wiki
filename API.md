@@ -14,7 +14,7 @@ analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)
 You can check if loading was successful by looking for the return value of `AudioBuffer::load_from_file()`:
 ```c++
 if (analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)) {
-    // Everything ok. Let's do some cool things with this buffer
+    // Everything ok. Let's do some cool stuff with this buffer
 } else {
     // ERROR: couldn't load file path/to/file.wav
 }
