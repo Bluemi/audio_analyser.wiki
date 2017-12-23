@@ -19,6 +19,14 @@ if (analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)) {
     // ERROR: couldn't load file path/to/file.wav
 }
 ```
+if you want to check whether the buffer was loaded successfully later in code, you can find it out by calling `buffer.is_empty()`:
+```c++
+if (buffer.is_empty()) {
+    // buffer is not filled with samples. I should load some.
+} else {
+    // buffer is filled with data. I can work with this buffer.
+}
+```
 
 ## AudioBuffer Properties
 ```c++
