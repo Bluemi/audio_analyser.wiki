@@ -30,5 +30,5 @@ analyser::Time time = buffer.seconds_to_time(42.0);
 analyser::Sample sample = buffer.get_sample_at(time);
 
 // get the right subsample
-std::cout << sample.get_subsample(analyser::StereoChannel::RIGHT) << std::endl;
+float subsample = sample.get_subsample(analyser::StereoChannel::RIGHT);
 ```
