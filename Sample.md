@@ -129,7 +129,6 @@ analyser::AudioBuffer::Iterator iterator = buffer.begin();
 
 To iterate over all Samples you can do:
 
-
 ```c++
 // get iterator and iterate as long as end is not reached
 for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
@@ -166,6 +165,8 @@ for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
 }
 ```
 
+#### Comparing / Operating with Iterators
+
 You can compare iterators and use other overloaded operators.
 
 ```c++
@@ -189,6 +190,8 @@ iterator1 += 5;
 // two iterators which are out of bounds are equal
 assert(iterator1 == buffer.end());
 ```
+
+#### Getting Samples from deleted buffer
 
 Be aware that getting samples from an iterator pointing to an buffer that is deleted, will result in undefined behaviour.
 
