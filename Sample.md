@@ -169,12 +169,23 @@ for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
 You can compare iterators and use other overloaded operators.
 
 ```c++
+// create different iterators
 analyser::AudioBuffer::Iterator iterator1 = buffer.begin();
 analyser::AudioBuffer::Iterator iterator2 = buffer.begin();
 
+// check equality. Operators <, >, <=, >= can also be used
 assert(iterator1 == iterator2);
-assert((iterator1 + 2) != (iterator2++));
+
+// you can add offsets to iterators and check unequality
+assert((iterator1 + 2) != iterator2);
+
+// you can change the iterator position by integers
 iterator1 += buffer.get_number_of_samples(); // iterator1 shows to end
-iterator1 += 5; // iterator1 is iterated over the end; *iterator1 would result in undefined behaviour
+
+// you can change an iterator position to out of bounds
+// *iterator1 would result in undefined behaviour
+iterator1 += 5;
+
+// two iterators which are out of bounds are equal
 assert(iterator1 == buffer.end());
 ```
