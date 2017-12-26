@@ -189,3 +189,23 @@ iterator1 += 5;
 // two iterators which are out of bounds are equal
 assert(iterator1 == buffer.end());
 ```
+
+Be aware that getting samples from an iterator pointing to an buffer that is deleted, will result in undefined behaviour.
+
+```c++
+// create buffer
+analyser::AudioBuffer::Iterator iterator;
+{
+    // create buffer
+    analyser::AudioBuffer buffer;
+    if (analyser::load_from_file("path/to/file.wav", &buffer))
+    {
+        iterator = buffer.begin();
+    }
+
+    // buffer will be deleted here. -----
+}
+
+// ERROR: this will result in undefined behaviour
+std::cout << iterator.get_subsample(analyser::StereoChannel::LEFT) << std::endl;
+```
