@@ -120,3 +120,60 @@ if (buffer.get_sample_at(time, &sample)) {
 
 ## Iterator
 
+To iterate fast over an AudioBuffer you can use an iterator:
+
+```c++
+// get iterator pointing to the begin of the buffers samples
+analyser::AudioBuffer::Iterator iterator = buffer.begin();
+```
+
+To iterate over all Samples you can do:
+
+
+```c++
+// get iterator and iterate as long as end is not reached
+for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
+    /* get subsample direkt without creating a hole Sample.
+     * results in undefined behaviour if the iterator has iterated over the end of the buffer, 
+     * the iterator was initialized incorrect or if the channel argument is higher or equal to the
+     * number_of_channels of the iterators current sample.
+     */
+    float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
+    std::cout << "subsample = " << subsample << std::endl;
+}
+
+// or
+
+// get iterator and iterate as long as end is not reached
+for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
+    float subsample;
+    // with iterator->...() you can call functions of the iterators current Sample
+    if (iterator->get_subsample(analyser::StereoChannel::LEFT, &subsample)) {
+        std::cout << "subsample = " << subsample << std::endl;
+    }
+}
+
+// or 
+
+// get iterator and iterate as long as end is not reached
+for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
+    analyser::Sample sample = *iterator;
+    float subsample;
+    if (sample.get_subsample(analyser::StereoChannel::LEFT, &subsample)) {
+        std::cout << "subsample = " << subsample << std::endl;
+    }
+}
+```
+
+You can compare iterators and use other overloaded operators.
+
+```c++
+analyser::AudioBuffer::Iterator iterator1 = buffer.begin();
+analyser::AudioBuffer::Iterator iterator2 = buffer.begin();
+
+assert(iterator1 == iterator2)
+assert((iterator1 + 2) != (iterator2++))
+iterator1 += buffer.get_number_of_samples(); // iterator1 shows to end
+iterator1 += 5; // iterator1 is iterated over the end; *iterator1 would result in undefined behaviour
+assert(iterator1 == buffer.end())
+```
