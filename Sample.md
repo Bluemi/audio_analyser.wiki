@@ -133,10 +133,11 @@ To iterate over all Samples you can do:
 ```c++
 // get iterator and iterate as long as end is not reached
 for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
-    /* get subsample direkt without creating a hole Sample.
-     * results in undefined behaviour if the iterator has iterated over the end of the buffer, 
-     * the iterator was initialized incorrect or if the channel argument is higher or equal to the
-     * number_of_channels of the iterators current sample.
+    // get subsample direkt without creating a hole Sample.
+    /* results in undefined behaviour if the iterator has iterated over the 
+     * end of the buffer, the iterator was initialized incorrect or if the 
+     * channel argument is higher or equal to the number_of_channels of
+     * the iterators current sample.
      */
     float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
     std::cout << "subsample = " << subsample << std::endl;
