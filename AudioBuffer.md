@@ -68,7 +68,7 @@ The buffer uses his own samplerate to convert a number of seconds into a Time.
 
 If you want to iterate over an AudioBuffer see [AudioBuffer Iterator](./AudioBuffer-Iterator).
 
-## getting Samples
+### getting Samples
 
 To get a sample of an AudioBuffer after 25.2 seconds do:
 
@@ -92,7 +92,7 @@ buffer.get_sample_at(buffer.number_of_samples_to_time(5), &sample);
 buffer.get_sample(5, &sample);
 ```
 
-#### getting subsamples
+### getting subsamples
 
 You can directly get a subsamples from an AudioBuffer:
 
