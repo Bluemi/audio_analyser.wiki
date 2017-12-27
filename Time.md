@@ -5,9 +5,7 @@ For example 2.5 seconds match with the following number of samples
 
 number_of_samples = 2.5 * *samplerate*
 
-## Time - API
-
-### create a Time instance
+## Create a Time Instance
 
 A Time object contains a `samplerate` and the `number_of_samples`. To create a new Time object you can use `from_number_of_samples()` or `from_seconds()`:
 
@@ -22,7 +20,7 @@ double seconds = 25.5;
 analyser::Time t = analyser::Time::from_seconds(seconds, samplerate);
 ```
 
-### Time Properties
+## Time Properties
 
 You can easily get the number of seconds, the number of samples or the samplerate from a time instance:
 
