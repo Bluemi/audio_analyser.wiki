@@ -33,9 +33,7 @@ if (sample.is_empty()) {
 
 A sample will be empty, if the requested Sample is out of the scope of the AudioBuffer (for example if you try to access the 40 second of a Buffer, but the loaded wav File was only 30 seconds long).
 
-## Subsamples
-
-#### Get a Subsample
+## Get a Subsample
 
 You can access a [SubSample](./Glosar "See Glosar for SubSample Definition") from a Sample by calling:
 
