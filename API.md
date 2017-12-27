@@ -61,4 +61,4 @@ buffer.get_sample_at(buffer.number_of_samples_to_time(5), &sample);
 buffer.get_sample(5, &sample);
 ```
 
-For further instructions about Sample Access and Iterating over an AudioBuffer look at (Sample)[./Sample]
+For further instructions about Sample Access and Iterating over an AudioBuffer look at [Sample](./Sample)
