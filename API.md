@@ -47,14 +47,18 @@ std::cout << buffer.get_duration().get_seconds() << std::endl;
 
 To get a sample of an AudioBuffer after 25.2 seconds do:
 ```c++
-analyser::Sample sample = buffer.get_sample_at(buffer.seconds_to_time(25.2));
+analyser::Sample sample;
+buffer.get_sample_at(buffer.seconds_to_time(25.2), &sample);
 ```
 
 The buffer uses his own samplerate to convert a number of seconds into a [Time](./Time).
 You can also convert a number of samples into a time by calling `buffer.number_of_samples_to_time(number_of_samples)`.
 For example you could get the fifth sample by calling:
 ```c++
-buffer.get_sample_at(buffer.number_of_samples_to_time(5));
+analyser::Sample sample;
+buffer.get_sample_at(buffer.number_of_samples_to_time(5), &sample);
 // or simpler:
-buffer.get_sample(5);
+buffer.get_sample(5, &sample);
 ```
+
+For further instructions about Sample Access and Iterating over an AudioBuffer look at (Sample)[./Sample]
