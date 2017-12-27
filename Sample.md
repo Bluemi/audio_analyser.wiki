@@ -1,6 +1,6 @@
 # Samples
 
-#### Get a Sample
+## Get a Sample
 
 To get a [Sample](./Glosar "See Glosar for Sample Definition") from an AudioBuffer `buffer` do:
 
@@ -12,7 +12,7 @@ buffer.get_sample(sample_index, &sample);
 
 For other options about getting samples from an AudioBuffer see [here](./AudioBuffer "AudioBuffer").
 
-#### Is this Sample valid
+### Is this Sample valid
 
 You can check if there was a valid sample at this position:
 
@@ -35,7 +35,7 @@ A sample will be empty, if the requested Sample is out of the scope of the Audio
 
 ## Subsamples
 
-#### Get a SubSample
+#### Get a Subsample
 
 You can access a [SubSample](./Glosar "See Glosar for SubSample Definition") from a Sample by calling:
 
@@ -53,7 +53,7 @@ if (sample.get_subsample(channel_number, &subsample)) {
 ```
 
 The channel_number argument specifies the channel of the the subsample.
-If the sample is empty `sample.get_subsample()` will always result in subsample == NAN.
+If the sample is empty, `sample.get_subsample()` will always result in subsample == NAN.
 
 ## Example
 
