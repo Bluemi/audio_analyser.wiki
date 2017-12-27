@@ -107,3 +107,11 @@ if (buffer.get_subsample_at(time, analyser::StereoChannel::LEFT, &subsample)) {
 ```
 
 For further instructions about Subsample Access look at [Sample](./Sample).
+
+## getting AudioBuffers of one Channel
+
+You can get a new AudioBuffer containing one Channel:
+
+```c++
+analyser::AudioBuffer channel_buffer = buffer.get_channel(analyser::StereoChannel::LEFT);
+```
