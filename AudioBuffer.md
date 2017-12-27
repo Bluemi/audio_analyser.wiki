@@ -92,7 +92,7 @@ buffer.get_sample_at(buffer.number_of_samples_to_time(5), &sample);
 buffer.get_sample(5, &sample);
 ```
 
-### getting subsamples
+### getting Subsamples
 
 You can directly get a subsamples from an AudioBuffer:
 
