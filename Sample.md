@@ -28,7 +28,7 @@ if (buffer.get_sample(sample_index, &sample)) {
 
 // or check it later with
 if (sample.is_empty()) {
-    // sample is empty. sample.get_channel() will always result in NAN.
+    // sample is empty. sample.get_subsample() will always result in NAN.
 } else {
     // Everything Ok. You can get subsamples of this sample.
 }
@@ -48,11 +48,11 @@ unsigned int channel_number = analyser::StereoChannel::LEFT; // analyser::Stereo
 
 // get subsample
 float subsample;
-sample.get_channel(channel_number, &subsample);
+sample.get_subsample(channel_number, &subsample);
 ```
 
 The channel_number argument specifies the channel of the the subsample.
-If the sample is empty `sample.get_channel()` will always result in NAN.
+If the sample is empty `sample.get_subsample()` will always result in NAN.
 
 #### Is this SubSample valid
 
@@ -62,7 +62,7 @@ You can check if this was a valid Channel by checking the return value:
 float subsample;
 
 // check the subsample
-if (sample.get_channel(analyser::StereoChannel::LEFT, &subsample)) {
+if (sample.get_subsample(analyser::StereoChannel::LEFT, &subsample)) {
     // Everything Ok. You can use this subsample.
 } else {
     // ERROR: subsample is NAN.
@@ -86,7 +86,7 @@ analyser::Time time = buffer.seconds_to_time(42.0);
 float subsample;
 
 // or use buffer.get_channel_of_sample(sample_index, &subsample) instead of buffer.get_channel_of_sample_at(...)
-if (buffer.get_channel_of_sample_at(time, &subsample)) {
+if (buffer.get_subsample_at(time, analyser::StereoChannel::LEFT, &subsample)) {
     // subsample is valid here
     std::cout << "subsample=" << subsample << std::endl;
 } else {
