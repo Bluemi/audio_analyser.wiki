@@ -70,7 +70,8 @@ If you want to iterate over an AudioBuffer:
 
 ```c++
 for (analyser::AudioBuffer::Iterator iterator = buffer.begin(); iterator != buffer.end(); ++iterator) {
-    // use iterator
+    // get subsample
+    float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
 }
 ```
 
