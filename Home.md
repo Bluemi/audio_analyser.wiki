@@ -5,6 +5,7 @@
   - Properties
   - AudioBuffer and Time
   - Sample Access
+  - Get an Iterator
   - Channel Access
   - Make Copies of an AudioBuffer
 
