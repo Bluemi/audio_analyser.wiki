@@ -6,6 +6,7 @@
   - AudioBuffer and Time
   - Sample Access
   - Channel Access
+  - Make Copies of an AudioBuffer
 
 - [Sample](./Sample)
   - Get a Sample
