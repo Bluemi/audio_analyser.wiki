@@ -108,6 +108,16 @@ if (buffer.get_subsample_at(time, analyser::StereoChannel::LEFT, &subsample)) {
 
 For further instructions about Subsample Access look at [Sample](./Sample).
 
+## Get an Iterator
+
+You can simply get an Iterator from an AudioBuffer:
+
+```c++
+analyser::AudioBuffer::Iterator iterator = buffer.begin();
+```
+
+For more information about `AudioBuffer::Iterators` see [here](./AudioBuffer-Iterator).
+
 ## Channel Access
 
 You can get a single Channel from an AudioBuffer:
