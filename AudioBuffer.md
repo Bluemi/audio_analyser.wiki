@@ -69,7 +69,9 @@ The buffer uses his own samplerate to convert a number of seconds into a Time.
 If you want to iterate over an AudioBuffer:
 
 ```c++
-analyser::AudioBuffer::Iterator iterator = buffer.begin();
+for (analyser::AudioBuffer::Iterator iterator = buffer.begin(); iterator != buffer.end(); ++iterator) {
+    // use iterator
+}
 ```
 
 For more information about `AudioBuffer::Iterators` see [here](./AudioBuffer-Iterator).
