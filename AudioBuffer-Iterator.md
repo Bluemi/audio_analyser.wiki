@@ -1,5 +1,3 @@
-# AudioBuffer Iterator
-
 ## Iterator
 
 To iterate fast over an AudioBuffer you can use an iterator.
