@@ -1,5 +1,3 @@
-# Samples
-
 ## Get a Sample
 
 To get a [Sample](./Glosar "See Glosar for Sample Definition") from an AudioBuffer `buffer` do:
