@@ -1,4 +1,5 @@
-A `Channel::Block` is a Part of an Audiosignal. It has a start position and a duration.
+A `Channel::Block` is a Part of an Audiosignal. It allocates its own memory and is meant to be manipulated.
+By manipulating a block you don't change the samples in the Channel or the buffer.
 
 ### Getting a sample Block from an Channel
 
@@ -24,3 +25,77 @@ if (number_of_subsamples_loaded) {
     // number_of_subsamples_loaded samples are loaded
 }
 ```
+
+## Properties
+
+You can check if this block is empty:
+
+```c++
+if (block.is_empty()) {
+    // block is empty. Don't use it
+} else {
+    // block is filled with samples. You can use it.
+}
+```
+
+A Block has no information about samplerate or time. It only contains the number of samples in this buffer:
+
+```c++
+size_t number_of_samples = block.get_number_of_samples();
+```
+
+## Getting subsamples
+
+There are several functions to get subsamples out of a channel.
+
+### Iterator
+
+A block uses the `Channel::Iterator`. You can iterate over a block like this:
+
+```c++
+for (analyser::Channel::Iterator it = block.begin(); it != block.end(); ++it) {
+    // get the subsample
+    float subsample = *it;
+
+    // or overwrite it
+    *it = 2.f;
+}
+```
+
+### Getting subsamples
+
+You can get a subsample with:
+
+```c++
+size_t sample_number = 20;
+
+// get the 20th sample
+float subsample = block[sample_number];
+```
+
+This operator will check against bounds. If you want to check against bounds you can use:
+
+```c++
+size_t sample_number = 20;
+
+// create empty subsample
+float subsample = 0.f;
+
+// get subsample and check against bounds
+if (block.get_subsample(sample_number, &subsample)) {
+    // use the subsample here
+} else {
+    // subsample was out of bounds
+}
+```
+
+### Get c-array
+
+You can get the pointer pointing to the first subsample of the array of subsamples:
+
+```c++
+// get the pointer to the array of subsamples
+float* samples = block.get_c_array();
+```
+
+Note that `samples` would be nullptr if the block is empty.
