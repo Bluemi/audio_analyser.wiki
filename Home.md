@@ -1,5 +1,3 @@
-## Parts
-
 - [AudioBuffer](./AudioBuffer)
   - load an AudioBuffer
   - Properties
