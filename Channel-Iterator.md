@@ -4,7 +4,7 @@ To iterate fast over a Channel you can use a `Channel::Iterator`.
 
 Example:
 ```c++
-// get iterator and iterate as long as end is not reached
+// get Iterator and iterate as long as end is not reached
 for (analyser::Channel::Iterator it = channel.begin(); it != channel.end(); ++it) {
     // get subsample
     float subsample = *it;
@@ -16,17 +16,17 @@ for (analyser::Channel::Iterator it = channel.begin(); it != channel.end(); ++it
 To get an Iterator from a Channel:
 
 ```c++
-// get iterator pointing to the begin of the channels samples
+// get Iterator pointing to the begin of the channels samples
 analyser::Channel::Iterator it = channel.begin();
 
-// get iterator begining at sample 20
+// get Iterator begining at sample 20
 it = channel.get_iterator_at_sample(20);
 
-// get an iterator pointing to the end
+// get an Iterator pointing to the end
 iterator = channel.end();
-// note that accessing elements of an end iterator will result in undefined behaviour
+// note that accessing elements of an end Iterator will result in undefined behaviour
 
-// You can copy iterators
+// You can copy Iterators
 analyser::Channel::Iterator iterator_copy1(it);
 // or 
 analyser::Channel::Iterator iterator_copy2 = it;
@@ -42,24 +42,24 @@ float subsample = *iterator;
 
 ## Manipulating Iterators
 
-analyser::Channel::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this iterator:
+analyser::Channel::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this Iterator:
 
 ```c++
-// let the iterator point to the next Sample
+// let the Iterator point to the next Sample
 iterator++; // Returns the current Subsample
 // or
 ++iterator; // Returns the next Subsample
 
-// let the iterator point to the previous Sample
+// let the Iterator point to the previous Sample
 iterator--; // Returns the current Subsample
 // or
 --iterator; // Returns the previous Subsample
 ```
 
-Or change the iterator position by more than one:
+Or change the Iterator position by more than one:
 
 ```c++
-// change the position of the iterator
+// change the position of the Iterator
 iterator += 2;
 iterator -= 3;
 ```
@@ -84,7 +84,7 @@ if (iterator1 != iterator2)
     std::cout << "iterators are not equal" << std::endl;
 ```
 
-You are also able to check which iterator has iterated further:
+You are also able to check which Iterator has iterated further:
 
 ```c++
 if (iterator1 < iterator2) { std::cout << "iterator1 < iterator2" << std::endl; }
@@ -95,7 +95,7 @@ if (iterator1 >= iterator2) { std::cout << "iterator1 >= iterator2" << std::endl
 
 ## Getting Samples from deleted channel
 
-Be aware that getting samples from an iterator pointing to a channel that is deleted, will result in undefined behaviour.
+Be aware that getting samples from an Iterator pointing to a channel that is deleted, will result in undefined behaviour.
 
 ```c++
 // create channel
