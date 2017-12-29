@@ -8,3 +8,6 @@ A Sample is one Moment of an audio file and contains one Frame per Channel. One 
 
 ### Subsample
 A Subsample is the content of one Channel in one Sample.
+
+### Block
+A Block is part of an AudioSignal. It has a start position and an end position
