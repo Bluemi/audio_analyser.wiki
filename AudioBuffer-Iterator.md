@@ -1,10 +1,10 @@
 ## Iterator
 
-To iterate fast over an AudioBuffer you can use an iterator.
+To iterate fast over an AudioBuffer you can use an Iterator.
 
 Example:
 ```c++
-// get iterator and iterate as long as end is not reached
+// get Iterator and iterate as long as end is not reached
 for (analyser::AudioBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
     // get subsample
     float subsample = it.get_subsample(analyser::StereoChannel::LEFT);
@@ -21,20 +21,20 @@ The `set_subsample()`-function modifies the samples in the AudioBuffer.
 To get an Iterator from an AudioBuffer:
 
 ```c++
-// get iterator pointing to the begin of the buffers samples
+// get Iterator pointing to the begin of the buffers samples
 analyser::AudioBuffer::Iterator iterator = buffer.begin();
 
-// get iterator begining at second 20
+// get Iterator begining at second 20
 iterator = buffer.get_iterator_at_second(20.f);
 // or
 analyser::Time time = buffer.seconds_to_time(20.f);
 iterator = buffer.get_iterator_at(time);
 
-// get an iterator pointing to the end
+// get an Iterator pointing to the end
 iterator = buffer.end();
 // note that accessing elements of an end iterator will result in undefined behaviour
 
-// You can copy iterators
+// You can copy Iterators
 analyser::AudioBuffer::Iterator iterator_copy1(iterator);
 // or 
 analyser::AudioBuffer::Iterator iterator_copy2 = iterator;
@@ -55,20 +55,24 @@ float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
 To get a Sample from an Iterator you can use `*iterator`:
 
 ```c++
-// get a Sample from an iterator
+// get a Sample from an Iterator
 analyser::Sample sample = *iterator;
 ```
 
+See [Sample](./Sample)-Documentation for more information about Samples.
+
 ### Don't set *iterator
 
-Note that you cannot do the following:
+Note that you **cannot** do the following:
 
 ```c++
 analyser::Sample sample;
 *iterator = sample; // ERROR: Does not compile
 ```
 
-The `iterator::operator*()` creates and returns a Sample Object not a Reference, so you can't write in it.
+The `iterator::operator*()` creates and returns a Sample Object not a Reference, so you can't overwrite its value.
+
+### iterator->
 
 With `iterator->...()` you can directly call functions of the sample:
 
@@ -82,25 +86,23 @@ analyser::Sample sample = *iterator;
 sample.get_subsample(analyser::StereoChannel::LEFT, &subsample);
 ```
 
-See [Sample](./Sample)-Documentation for more information about Samples.
-
 ## Manipulating Iterators
 
-AudioBuffer::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this iterator:
+AudioBuffer::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this Iterator:
 
 ```c++
-// let the iterator point to the next Sample
+// let the Iterator point to the next Sample
 iterator++; // Returns the current Sample
 // or
 ++iterator; // Returns the next Sample
 
-// let the iterator point to the previous Sample
+// let the Iterator point to the previous Sample
 iterator--; // Returns the current Sample
 // or
 --iterator; // Returns the previous Sample
 ```
 
-Or change the iterator position by more than one:
+Or change the Iterator position by more than one:
 
 ```c++
 // change the position of the iterator
@@ -131,7 +133,7 @@ if (iterator1 != iterator2)
 
 ### Comparing Iterators
 
-You are also able to check which iterator has iterated further:
+You are also able to check which Iterator has iterated further:
 
 ```c++
 if (iterator1 < iterator2) { std::cout << "iterator1 < iterator2" << std::endl; }
@@ -142,7 +144,7 @@ if (iterator1 >= iterator2) { std::cout << "iterator1 >= iterator2" << std::endl
 
 ## Getting Samples from deleted buffer
 
-Be aware that getting samples from an iterator pointing to a buffer that is deleted, will result in undefined behaviour.
+Be aware that getting samples from an Iterator pointing to a buffer that is deleted, will result in undefined behaviour.
 
 ```c++
 // create buffer
