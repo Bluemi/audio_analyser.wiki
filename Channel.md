@@ -85,3 +85,5 @@ if (number_of_subsamples_loaded) {
     // number_of_subsamples_loaded samples are loaded
 }
 ```
+
+For more information about `Channel::Block` see [here](./Channel-Block).
