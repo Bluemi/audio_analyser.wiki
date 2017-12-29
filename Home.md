@@ -22,6 +22,12 @@
   - Comparing Iterators
   - Getting Samples from deleted Buffer
 
+- [Channel](./Channel)
+  - Get a Channel from an AudioBuffer
+  - Channel Properties
+  - Channel and Time
+  - Subsample Access
+
 - [Time](./Time)
   - Create a Time Instance
   - Properties
