@@ -1,5 +1,3 @@
-# Glosar
-
 ### Channel
 When you have a Stereo Signal you have 2 Channels in one File. If you have one Channel you would have a Mono Signal.
 
