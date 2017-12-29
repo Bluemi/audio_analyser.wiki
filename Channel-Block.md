@@ -1,7 +1,7 @@
 A `Channel::Block` is a Part of an Audiosignal. It allocates its own memory and is meant to be manipulated.
 By manipulating a block you don't change the samples in the Channel or the buffer.
 
-### Getting a sample Block from an Channel
+### Getting a sample Block from a Channel
 
 You can access a Block of subsamples from a Channel:
 
