@@ -1,5 +1,3 @@
-# Time
-
 You cannot convert a number of samples into seconds without knowledge about the samplerate.
 For example 2.5 seconds match with the following number of samples
 
