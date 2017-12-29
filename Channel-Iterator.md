@@ -1,5 +1,3 @@
-## Iterator
-
 To iterate fast over a Channel you can use a `Channel::Iterator`.
 
 Example:
