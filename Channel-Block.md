@@ -56,6 +56,7 @@ There are several functions to get subsamples out of a channel.
 
 A block uses the `Channel::Iterator`.
 You can find more information about `Channel::Iterator` [here](./channel-iterator). 
+
 You can iterate over a block like this:
 
 ```c++
