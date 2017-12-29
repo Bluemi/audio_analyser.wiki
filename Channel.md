@@ -78,7 +78,6 @@ analyser::Time start = channel.number_of_seconds_to_time(20.0);
 // duration of block
 analyser::Time duration = channel.number_of_seconds_to_time(10.0);
 
-
 size_t number_of_subsamples_loaded = channel.get_block(start, duration, &block);
 if (number_of_subsamples_loaded) {
     // block is valid here
