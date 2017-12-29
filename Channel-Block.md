@@ -1,6 +1,6 @@
 # Channel::Block
 
-A `Channel::[Block](./Glosar#Channel)` is a 
+A `Channel::Block` is a Part of an Audiosignal. It has a start position and a duration.
 
 ### Getting a sample Block from an Channel
 
