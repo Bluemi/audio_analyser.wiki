@@ -5,14 +5,16 @@ To iterate fast over an AudioBuffer you can use an iterator.
 Example:
 ```c++
 // get iterator and iterate as long as end is not reached
-for (auto iterator = buffer.begin(); iterator != buffer.end(); ++iter) {
+for (analyser::AudioBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
     // get subsample
-    float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
+    float subsample = it.get_subsample(analyser::StereoChannel::LEFT);
 
-    // print the subsample
-    std::cout << "subsample = " << subsample << std::endl;
+    // or change the subsample
+    it.set_subsample(analyser::StereoChannel::LEFT, 0.3f);
 }
 ```
+
+The `set_subsample()`-function modifies the samples in the AudioBuffer.
 
 ## Create an Iterator
 
@@ -40,11 +42,15 @@ analyser::AudioBuffer::Iterator iterator_copy2 = iterator;
 
 ## Accessing Samples / Subsamples with Iterators
 
+### Get a Subsample
+
 You can access subsamples directly with:
 
 ```c++
 float subsample = iterator.get_subsample(analyser::StereoChannel::LEFT);
 ```
+
+### Get a Sample
 
 To get a Sample from an Iterator you can use `*iterator`:
 
@@ -53,11 +59,27 @@ To get a Sample from an Iterator you can use `*iterator`:
 analyser::Sample sample = *iterator;
 ```
 
+### Don't set *iterator
+
+Note that you cannot do the following:
+
+```c++
+analyser::Sample sample;
+*iterator = sample; // ERROR: Does not compile
+```
+
+The `iterator::operator*()` creates and returns a Sample Object not a Reference, so you can't write in it.
+
 With `iterator->...()` you can directly call functions of the sample:
 
 ```c++
 float subsample;
 iterator->get_subsample(analyser::StereoChannel::LEFT, &subsample);
+
+// same as:
+float subsample;
+analyser::Sample sample = *iterator;
+sample.get_subsample(analyser::StereoChannel::LEFT, &subsample);
 ```
 
 See [Sample](./Sample)-Documentation for more information about Samples.
@@ -95,9 +117,9 @@ Sample sample = *(iterator - 3);
 
 ## Comparing Iterators
 
-You can compare Iterators with different operators:
+You can compare Iterators with following operations:
 
-#### Check for equality / unequality
+### Check for equality / unequality
 
 ```c++
 if (iterator1 == iterator2)
@@ -106,6 +128,8 @@ if (iterator1 == iterator2)
 if (iterator1 != iterator2)
     std::cout << "iterators are not equal" << std::endl;
 ```
+
+### Comparing Iterators
 
 You are also able to check which iterator has iterated further:
 
@@ -137,3 +161,5 @@ analyser::AudioBuffer::Iterator iterator;
 // ERROR: this will result in undefined behaviour
 std::cout << iterator.get_subsample(analyser::StereoChannel::LEFT) << std::endl;
 ```
+
+The iterator doesn't allocate new memory for it's samples but borrows the samples of the creating buffer. That's why accessing elements of an iterator whose buffer has been deleted will result in undefined behaviour.
