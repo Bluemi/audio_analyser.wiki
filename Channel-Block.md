@@ -28,6 +28,8 @@ if (number_of_subsamples_loaded) {
 
 ## Properties
 
+### empty
+
 You can check if this block is empty:
 
 ```c++
@@ -37,6 +39,8 @@ if (block.is_empty()) {
     // block is filled with samples. You can use it.
 }
 ```
+
+### number_of_samples
 
 A Block has no information about samplerate or time. It only contains the number of samples in this buffer:
 
