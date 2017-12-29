@@ -1,5 +1,3 @@
-# Channel
-
 ## Get a Channel from an AudioBuffer
 
 ```c++
