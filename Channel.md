@@ -41,6 +41,8 @@ To iterator over an Channel:
 for (analyser::Channel::Iterator iterator = channel.begin(); iterator != channel.end(); ++iterator) {
     // get subsample
     float subsample = *iterator;
+    // set subsample
+    *iterator = 0.f;
 }
 ```
 
