@@ -89,11 +89,12 @@ time1 += time2; // will add time2 to time1
 You can compare times by using the following operators:
 
 ```c++
+if (time1 == time2) std::cout << "time1 == time2" << std::endl;
+if (time1 == time2) std::cout << "time1 != time2" << std::endl;
 if (time1 < time2) std::cout << "time1 < time2" << std::endl;
 if (time1 > time2) std::cout << "time1 > time2" << std::endl;
 if (time1 <= time2) std::cout << "time1 <= time2" << std::endl;
 if (time1 >= time2) std::cout << "time1 >= time2" << std::endl;
-if (time1 == time2) std::cout << "time1 == time2" << std::endl;
 ```
 
 Don't compare times with different samplerates.
