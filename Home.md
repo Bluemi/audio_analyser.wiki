@@ -1,11 +1,9 @@
 - [AudioBuffer](./AudioBuffer)
-  - load an AudioBuffer
+  - Load an AudioBuffer
   - Properties
   - AudioBuffer and Time
   - Sample Access
-  - Get an Iterator
   - Channel Access
-  - Make Copies of an AudioBuffer
 
 - [Sample](./Sample)
   - Get a Sample
@@ -22,12 +20,25 @@
 
 - [Channel](./Channel)
   - Get a Channel from an AudioBuffer
-  - Channel Properties
+  - Properties
   - Channel and Time
   - Subsample Access
+
+- [Channel::Block](./Channel-Block)
+  - Getting a sample Block from a Channel
+  - Properties
+  - Getting subsamples
+
+- [Channel::Iterator](./Channel-Iterator)
+  - Create an Iterator
+  - Manipulating Iterators
+  - Comparing Iterators
+  - Getting Samples from deleted Channel
 
 - [Time](./Time)
   - Create a Time Instance
   - Properties
+  - Manipulating Time
+  - Comparing Times
 
 - [Glosar](./Glosar)
