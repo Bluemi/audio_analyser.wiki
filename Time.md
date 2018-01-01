@@ -97,4 +97,8 @@ if (time1 <= time2) std::cout << "time1 <= time2" << std::endl;
 if (time1 >= time2) std::cout << "time1 >= time2" << std::endl;
 ```
 
-Don't compare times with different samplerates.
+Don't compare times with different samplerates. If you want to compare times with different samplerates ues something like:
+
+```c++
+if (time1.get_seconds() < time2.get_seconds()) std::cout << "time1 has fewer seconds than time2" << std::endl;
+```
