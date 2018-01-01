@@ -1,4 +1,4 @@
-## load an AudioBuffer
+## Load an AudioBuffer
 
 To create an empty AudioBuffer just do:
 
