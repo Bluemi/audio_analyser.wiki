@@ -6,6 +6,8 @@ To create an empty AudioBuffer just do:
 analyser::AudioBuffer buffer;
 ```
 
+### Load samples from file
+
 To fill this buffer with samples do:
 
 ```c++
@@ -31,6 +33,22 @@ if (buffer.is_empty()) {
     // buffer is filled with data. I can work with this buffer.
 }
 ```
+
+### Copy AudioBuffer
+
+You can use copy constructor:
+
+```c++
+analyser::AudioBuffer buffer_copy(buffer);
+```
+
+This will not allocate new memory. Changes made to `buffer`s samples are also applied to the samples of `buffer_copy` and vice versa.
+
+To create a new AudioBuffer with independent memory you can use `clone()`:
+
+```c++
+analyser::AudioBuffer buffer_clone = buffer.clone();
+``` 
 
 ## AudioBuffer Properties
 ```c++
