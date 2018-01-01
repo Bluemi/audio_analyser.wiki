@@ -35,7 +35,7 @@ unsigned int samplerate = t.get_samplerate();
 
 ## Manipulation Time
 
-You should not operator with times that have different samplerates.
+You should not operate with times that have different samplerates.
 
 ### Change Time by seconds / number_of_samples
 
