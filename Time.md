@@ -95,3 +95,5 @@ if (time1 <= time2) std::cout << "time1 <= time2" << std::endl;
 if (time1 >= time2) std::cout << "time1 >= time2" << std::endl;
 if (time1 == time2) std::cout << "time1 == time2" << std::endl;
 ```
+
+Don't compare times with different samplerates.
