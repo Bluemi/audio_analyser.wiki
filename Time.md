@@ -35,6 +35,10 @@ unsigned int samplerate = t.get_samplerate();
 
 ## Manipulation Time
 
+You should not operator with times that have different samplerates.
+
+### Change Time by seconds / number_of_samples
+
 If you want to change a Time by `seconds` seconds or `number_of_samples` number of samples you can do:
 
 ```c++
@@ -56,4 +60,38 @@ If you call a minus operation the resulting time will represent at least zero nu
 // this prints 0
 std::cout << analyser::Time::from_seconds(10.0, 44100).minus_seconds(20.0).get_number_of_samples() << std::endl;
 std::cout << analyser::Time::from_seconds(10.0, 44100).minus_seconds(20.0).get_seconds() << std::endl;
+```
+
+### Change Time with operators
+
+To add or subtract a time to another time:
+
+```c++
+analyser::Time time1 = analyser::Time::from_seconds(1.0, 44100);
+analyser::Time time2 = analyser::Time::from_seconds(2.0, 44100);
+
+std::cout << (time1 + time2).get_seconds() << std::endl; // prints "3.0"
+std::cout << (time1 - time2).get_seconds() << std::endl; // prints "0.0"!
+```
+
+As you can see, there is no time smaller than 0.
+
+---
+
+You can manipulate a time with the `+=` / `-=` operator:
+
+```c++
+time1 += time2; // will add time2 to time1
+```
+
+## Comparing Times
+
+You can compare times by using the following operators:
+
+```c++
+if (time1 < time2) std::cout << "time1 < time2" << std::endl;
+if (time1 > time2) std::cout << "time1 > time2" << std::endl;
+if (time1 <= time2) std::cout << "time1 <= time2" << std::endl;
+if (time1 >= time2) std::cout << "time1 >= time2" << std::endl;
+if (time1 == time2) std::cout << "time1 == time2" << std::endl;
 ```
