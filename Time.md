@@ -32,3 +32,28 @@ size_t number_of_samples = t.get_number_of_samples();
 // get samplerate
 unsigned int samplerate = t.get_samplerate();
 ```
+
+## Manipulation Time
+
+If you want to change a Time by `seconds` seconds or `number_of_samples` number of samples you can do:
+
+```c++
+
+// change by one second
+double seconds = 1.0;
+time = time.plus_seconds(seconds); // plus one second
+time = time.minus_seconds(seconds); // minus one second
+
+// change by 100 samples
+size_t number_of_samples = 100;
+time = time.plus_number_of_samples(number_of_samples); // plus 100 samples
+time = time.minus_number_of_samples(number_of_sampels); // minus 100 samples
+```
+
+If you call a minus operation the resulting time will represent at least zero numbers of samples/seconds:
+
+```c++
+// this prints 0
+std::cout << analyser::Time::from_seconds(10.0, 44100).minus_seconds(20.0).get_number_of_samples() << std::endl;
+std::cout << analyser::Time::from_seconds(10.0, 44100).minus_seconds(20.0).get_seconds() << std::endl;
+```
