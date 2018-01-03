@@ -106,3 +106,20 @@ float* samples = block.get_samples();
 ```
 
 Note that `samples` would be nullptr if the block is empty.
+
+## Manipulating samples of a Block
+
+You can use the `[]-operator` or the `set_subsample()`-function to alter the data in a Block.
+The `[]-operator` will not check against bounds and will result in undefined behaviour if used out of bounds.
+The `set_subsample()`-function will check against bounds:
+
+```c++
+// change the 5th sample to 0.2
+block[5] = 0.2f;
+
+if (block.set_subsample(5, 0.2f)) {
+    // subsample changed
+} else {
+    // 5 out of bounds -> nothing changed
+}
+```
