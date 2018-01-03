@@ -109,6 +109,8 @@ Note that `samples` would be nullptr if the block is empty.
 
 ## Manipulating samples of a Block
 
+### Manipulating single Subsamples
+
 You can use the `[]-operator` or the `set_subsample()`-function to alter the data in a Block.
 The `[]-operator` will not check against bounds and will result in undefined behaviour if used out of bounds.
 The `set_subsample()`-function will check against bounds:
@@ -123,3 +125,30 @@ if (block.set_subsample(5, 0.2f)) {
     // 5 out of bounds -> nothing changed
 }
 ```
+
+### manipulate()
+
+You can use the `manipulate()`-function to alter each sample.
+Given the following function:
+
+```c++
+void alter(float& subsample, size_t index, size_t number_of_samples)
+{
+    // interpolate between 0.f and 1.f
+    subsample = index / (float) (number_of_subsamples-1);
+}
+```
+
+You can call `manipulate()` like this:
+
+```c++
+block.manipulate(alter);
+```
+
+This will call the `alter()`-function for each sample. The arguments for alter are:
+
+`float& subsample`: The subsample to read/write
+`size_t index`: The index of this subsample
+`size_t number_of_subsamples`: The number of all subsamples in this block
+
+You can also use a Functor for the `manipulate()` argument. He needs to overload the `()-operator` with the same arguments as `alter()`.
