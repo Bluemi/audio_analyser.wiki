@@ -102,7 +102,7 @@ You can get the pointer pointing to the first subsample of the array of subsampl
 
 ```c++
 // get the pointer to the array of subsamples
-float* samples = block.get_c_array();
+float* samples = block.get_samples();
 ```
 
 Note that `samples` would be nullptr if the block is empty.
