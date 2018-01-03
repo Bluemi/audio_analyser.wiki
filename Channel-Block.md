@@ -80,7 +80,7 @@ size_t sample_number = 20;
 float subsample = block[sample_number];
 ```
 
-This operator will check against bounds. If you want to check against bounds you can use:
+This operator will not check against bounds. If you want to check against bounds you can use:
 
 ```c++
 size_t sample_number = 20;
