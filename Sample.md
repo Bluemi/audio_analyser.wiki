@@ -64,7 +64,7 @@ analyser::Sample sample;
 
 if (buffer.get_sample_at(time, &sample)) {
     float subsample;
-    if (sample.get_channel(analyser::StereoChannel::RIGHT)) {
+    if (sample.get_subsample(analyser::StereoChannel::RIGHT, &subsample)) {
         // subsample is valid here
         std::cout << "subsample=" << subsample << std::endl;
     } else {
