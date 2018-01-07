@@ -10,10 +10,10 @@ You can access a Block of subsamples from a Channel:
 analyser::Block block;
 
 // start of block
-analyser::Time start = channel.number_of_seconds_to_time(20.0);
+analyser::Time start = channel.seconds_to_time(20.0);
 
 // duration of block
-analyser::Time duration = channel.number_of_seconds_to_time(10.0);
+analyser::Time duration = channel.seconds_to_time(10.0);
 
 // number_of_subsamples_loaded will be the number of subsamples that could be loaded successfully.
 // if no subsamples are loaded it will be 0.
