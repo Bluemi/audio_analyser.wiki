@@ -147,8 +147,8 @@ block.manipulate(alter);
 
 This will call the `alter()`-function for each sample. The arguments for alter are:
 
-`float& subsample`: The subsample to read/write
-`size_t index`: The index of this subsample
-`size_t number_of_subsamples`: The number of all subsamples in this block
+- `float& subsample`: The subsample to read/write
+- `size_t index`: The index of this subsample
+- `size_t number_of_subsamples`: The number of all subsamples in this block
 
 You can also use a Functor for the `manipulate()` argument. He needs to overload the `()-operator` with the same arguments as `alter()`.
