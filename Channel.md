@@ -18,6 +18,7 @@ the `buffer.get_channel()`-Function will allocate new own memory for the Channel
 
 ```c++
 unsigned int samplerate = channel.get_samplerate();
+size_t number_of_samples = channel.get_number_of_samples();
 bool empty = channel.is_empty();
 Time duration = channel.get_duration();
 ```
