@@ -19,7 +19,7 @@
   - Getting Samples from deleted Buffer
 
 - [Channel](./Channel)
-  - Get a Channel from an AudioBuffer
+  - Get a Channel from an SampleBuffer
   - Properties
   - Channel and Time
   - Subsample Access
