@@ -1,4 +1,4 @@
-## Get a Channel from an AudioBuffer
+## Get a Channel from an SampleBuffer
 
 ```c++
 // create a empty Channel
