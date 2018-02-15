@@ -1,11 +1,11 @@
 ## Iterator
 
-To iterate fast over an AudioBuffer you can use an Iterator.
+To iterate fast over an SampleBuffer you can use an Iterator.
 
 Example:
 ```c++
 // get Iterator and iterate as long as end is not reached
-for (analyser::AudioBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
+for (analyser::SampleBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
     // get subsample
     float subsample = it.get_subsample(analyser::StereoChannel::LEFT);
 
@@ -14,15 +14,15 @@ for (analyser::AudioBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++
 }
 ```
 
-The `set_subsample()`-function modifies the samples in the AudioBuffer.
+The `set_subsample()`-function modifies the samples in the SampleBuffer.
 
 ## Create an Iterator
 
-To get an Iterator from an AudioBuffer:
+To get an Iterator from an SampleBuffer:
 
 ```c++
 // get Iterator pointing to the begin of the buffers samples
-analyser::AudioBuffer::Iterator iterator = buffer.begin();
+analyser::SampleBuffer::Iterator iterator = buffer.begin();
 
 // get Iterator begining at second 20
 iterator = buffer.get_iterator_at_second(20.f);
@@ -35,9 +35,9 @@ iterator = buffer.end();
 // note that accessing elements of an end iterator will result in undefined behaviour
 
 // You can copy Iterators
-analyser::AudioBuffer::Iterator iterator_copy1(iterator);
+analyser::SampleBuffer::Iterator iterator_copy1(iterator);
 // or 
-analyser::AudioBuffer::Iterator iterator_copy2 = iterator;
+analyser::SampleBuffer::Iterator iterator_copy2 = iterator;
 ```
 
 ## Accessing Samples / Subsamples with Iterators
@@ -88,7 +88,7 @@ sample.get_subsample(analyser::StereoChannel::LEFT, &subsample);
 
 ## Manipulating Iterators
 
-AudioBuffer::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this Iterator:
+SampleBuffer::Iterator is a random-access-iterator. You can use overloaded operators to manipulate this Iterator:
 
 ```c++
 // let the Iterator point to the next Sample
@@ -148,10 +148,10 @@ Be aware that getting samples from an Iterator pointing to a buffer that is dele
 
 ```c++
 // create buffer
-analyser::AudioBuffer::Iterator iterator;
+analyser::SampleBuffer::Iterator iterator;
 {
     // create buffer
-    analyser::AudioBuffer buffer;
+    analyser::SampleBuffer buffer;
     if (analyser::load_from_file("path/to/file.wav", &buffer))
     {
         iterator = buffer.begin();
