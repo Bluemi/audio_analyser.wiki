@@ -1,9 +1,9 @@
-## Load an AudioBuffer
+## Load an SampleBuffer
 
-To create an empty AudioBuffer just do:
+To create an empty SampleBuffer just do:
 
 ```c++
-analyser::AudioBuffer buffer;
+analyser::SampleBuffer buffer;
 ```
 
 ### Load samples from file
@@ -11,13 +11,13 @@ analyser::AudioBuffer buffer;
 To fill this buffer with samples do:
 
 ```c++
-analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)
+analyser::SampleBuffer::load_from_file("path/to/file.wav", &buffer)
 ```
 
-You can check if loading was successful by looking for the return value of `AudioBuffer::load_from_file()`:
+You can check if loading was successful by looking for the return value of `SampleBuffer::load_from_file()`:
 
 ```c++
-if (analyser::AudioBuffer::load_from_file("path/to/file.wav", &buffer)) {
+if (analyser::SampleBuffer::load_from_file("path/to/file.wav", &buffer)) {
     // Everything ok. Let's do some cool stuff with this buffer
 } else {
     // ERROR: couldn't load file path/to/file.wav
@@ -34,23 +34,23 @@ if (buffer.is_empty()) {
 }
 ```
 
-### Copy AudioBuffer
+### Copy a SampleBuffer
 
 You can use copy constructor:
 
 ```c++
-analyser::AudioBuffer buffer_copy(buffer);
+analyser::SampleBuffer buffer_copy(buffer);
 ```
 
 This will not allocate new memory. Changes made to `buffer`s samples are also applied to the samples of `buffer_copy` and vice versa.
 
-To create a new AudioBuffer with independent memory you can use `clone()`:
+To create a new SampleBuffer with independent memory you can use `clone()`:
 
 ```c++
-analyser::AudioBuffer buffer_clone = buffer.clone();
+analyser::SampleBuffer buffer_clone = buffer.clone();
 ``` 
 
-## AudioBuffer Properties
+## Properties
 ```c++
 // get the samplerate of the loaded buffer
 unsigned int samplerate = buffer.get_samplerate();
@@ -66,9 +66,9 @@ analyser::Time time = buffer.get_duration();
 double seconds = time.get_seconds();
 ```
 
-## AudioBuffer - Time
+## SampleBuffer - Time
 
-You can use an AudioBuffer to translate a *number of samples* or a *number of seconds* into a [Time](./Time):
+You can use a SampleBuffer to translate a *number of samples* or a *number of seconds* into a [Time](./Time):
 
 ```c++
 analyser::Time time = buffer.number_of_samples_to_time(5);
@@ -78,24 +78,24 @@ analyser::Time time = buffer.seconds_to_time(20.f);
 
 The buffer uses his own samplerate to convert a number of seconds into a Time.
 
-## AudioBuffer - Sample Access
+## Sample Access
 
 ### Iterator
 
-If you want to iterate over an AudioBuffer:
+If you want to iterate over an SampleBuffer:
 
 ```c++
-for (analyser::AudioBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
+for (analyser::SampleBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
     // get subsample
     float subsample = it.get_subsample(analyser::StereoChannel::LEFT);
 }
 ```
 
-For more information about `AudioBuffer::Iterators` see [here](./AudioBuffer-Iterator).
+For more information about `SampleBuffer::Iterators` see [here](./SampleBuffer-Iterator).
 
 ### getting Samples
 
-To get a sample of an AudioBuffer after 25.2 seconds do:
+To get a sample of an SampleBuffer after 25.2 seconds do:
 
 ```c++
 analyser::Sample sample;
@@ -135,7 +135,7 @@ For further instructions about Subsample Access look at [Sample](./Sample).
 
 ## Channel Access
 
-You can get a single Channel from an AudioBuffer:
+You can get a single Channel from an SampleBuffer:
 
 ```c++
 // create an empty Channel
