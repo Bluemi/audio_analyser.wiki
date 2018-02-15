@@ -119,7 +119,7 @@ buffer.get_sample(5, &sample);
 
 ### getting Subsamples
 
-You can directly get a subsamples from an AudioBuffer:
+You can directly get a subsamples from an SampleBuffer:
 
 ```c++
 analyser::Time time = buffer.seconds_to_time(25.0)
