@@ -1,7 +1,7 @@
-- [AudioBuffer](./AudioBuffer)
-  - Load an AudioBuffer
+- [SampleBuffer](./SampleBuffer)
+  - Load an SampleBuffer
   - Properties
-  - AudioBuffer and Time
+  - SampleBuffer and Time
   - Sample Access
   - Channel Access
 
@@ -11,7 +11,7 @@
   - Get a Subsample
   - Example
 
-- [AudioBuffer::Iterator](./AudioBuffer-Iterator)
+- [SampleBuffer::Iterator](./SampleBuffer-Iterator)
   - Get an Iterator
   - Accessing Samples / Subsamples
   - Manipulating Iterators
