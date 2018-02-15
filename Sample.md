@@ -8,7 +8,7 @@ analyser::Sample sample;
 buffer.get_sample(sample_index, &sample);
 ```
 
-For other options about getting samples from an SampleBuffer see [here](./SampleBuffer "SampleBuffer").
+For other options about getting samples from an SampleBuffer see [here](./SampleBuffer#sample-access "SampleBuffer").
 
 ### Is this Sample valid
 
