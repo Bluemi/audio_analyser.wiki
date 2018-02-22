@@ -11,7 +11,7 @@ analyser::SampleBuffer buffer;
 To fill this buffer with samples do:
 
 ```c++
-analyser::SampleBuffer::load_from_file("path/to/file.wav", &buffer)
+analyser::SampleBuffer::load_from_file("path/to/file.wav", &buffer);
 ```
 
 You can check if loading was successful by looking for the return value of `SampleBuffer::load_from_file()`:
