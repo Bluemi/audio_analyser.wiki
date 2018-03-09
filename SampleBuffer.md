@@ -1,4 +1,4 @@
-## Load an SampleBuffer
+## Load a SampleBuffer
 
 To create an empty SampleBuffer just do:
 
@@ -82,7 +82,7 @@ The buffer uses his own samplerate to convert a number of seconds into a Time.
 
 ### Iterator
 
-If you want to iterate over an SampleBuffer:
+If you want to iterate over a SampleBuffer:
 
 ```c++
 for (analyser::SampleBuffer::Iterator it = buffer.begin(); it != buffer.end(); ++it) {
@@ -135,7 +135,7 @@ For further instructions about Subsample Access look at [Sample](./Sample).
 
 ## Channel Access
 
-You can get a single Channel from an SampleBuffer:
+You can get a single Channel from a SampleBuffer:
 
 ```c++
 // create an empty Channel
